@@ -1,0 +1,418 @@
+/* 전체 화면 기본 설정 */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  
+  body {
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+    background: #f7f5fc;
+    color: #222;
+  }
+  
+  /* Todo 앱을 화면 중앙에 배치 */
+  .todo-container {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 60px 20px;
+  }
+  
+  /* Todo 카드 디자인 */
+  .todo-card {
+    width: 100%;
+    max-width: 680px;
+    background: #ffffff;
+    border-radius: 24px;
+    padding: 32px;
+    box-shadow: 0 20px 50px rgba(103, 43, 224, 0.12);
+  }
+  
+  /* 상단 제목 영역 */
+  .todo-header {
+    margin-bottom: 24px;
+  }
+  
+  .todo-label {
+    color: #672be0;
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  
+  .todo-header h1 {
+    font-size: 32px;
+    margin-bottom: 10px;
+  }
+  
+  .todo-description {
+    color: #777;
+    font-size: 15px;
+  }
+  
+  /* 선택된 날짜 표시 영역 */
+  .selected-date-box {
+    padding: 18px;
+    margin-bottom: 14px;
+    text-align: center;
+    border-radius: 18px;
+    background: #f3effc;
+  }
+  
+  .selected-date-label {
+    color: #888;
+    font-size: 12px;
+    margin-bottom: 6px;
+  }
+  
+  .selected-date-box h2 {
+    color: #222;
+    font-size: 22px;
+  }
+  
+  /* 주차 이동 영역 */
+  .week-navigation {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 10px;
+  }
+  
+  .week-button,
+  .today-button {
+    height: 40px;
+    border: none;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  
+  .week-button {
+    flex: 1;
+    background: #672be0;
+    color: #ffffff;
+  }
+  
+  .today-button {
+    min-width: 82px;
+    background: #eee8ff;
+    color: #672be0;
+    border: 1px solid rgba(103, 43, 224, 0.18);
+  }
+  
+  .week-button:hover,
+  .today-button:hover {
+    opacity: 0.9;
+  }
+  
+  .week-range-text {
+    margin-bottom: 14px;
+    text-align: center;
+    color: #555;
+    font-size: 14px;
+    font-weight: 700;
+  }
+  
+  /* 주간 날짜 리스트 */
+  .week-date-list {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 8px;
+    margin-bottom: 20px;
+  }
+  
+  /* 주간 날짜 버튼 */
+  .week-date-button {
+    min-height: 86px;
+    border: 1px solid #eee;
+    border-radius: 16px;
+    background: #fafafa;
+    color: #333;
+    cursor: pointer;
+    padding: 10px 6px;
+  }
+  
+  .week-date-button:hover {
+    border-color: #672be0;
+    background: #f8f4ff;
+  }
+  
+  /* 현재 선택된 날짜 */
+  .week-date-button.selected {
+    border-color: #672be0;
+    background: #672be0;
+    color: #ffffff;
+    box-shadow: 0 10px 22px rgba(103, 43, 224, 0.22);
+  }
+  
+  /* 오늘 날짜 */
+  .week-date-button.today {
+    border-color: #672be0;
+  }
+  
+  /* 오늘이면서 선택된 날짜 */
+  .week-date-button.today.selected {
+    background: #672be0;
+    color: #ffffff;
+  }
+  
+  /* 요일 텍스트 */
+  .week-day-name {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  
+  /* 날짜 숫자 */
+  .week-date-number {
+    display: block;
+    font-size: 20px;
+    font-weight: 800;
+    margin-bottom: 6px;
+  }
+  
+  /* Todo 개수 */
+  .week-todo-count {
+    display: inline-block;
+    min-width: 26px;
+    padding: 4px 7px;
+    border-radius: 999px;
+    background: #eee8ff;
+    color: #672be0;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  
+  .week-date-button.selected .week-todo-count {
+    background: #ffffff;
+    color: #672be0;
+  }
+  
+  /* 입력 폼 */
+  .todo-form {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  
+  .todo-input {
+    flex: 1;
+    height: 48px;
+    border: 1px solid #ddd;
+    border-radius: 14px;
+    padding: 0 16px;
+    font-size: 15px;
+    outline: none;
+  }
+  
+  .todo-input:focus {
+    border-color: #672be0;
+    box-shadow: 0 0 0 3px rgba(103, 43, 224, 0.12);
+  }
+  
+  .add-button {
+    height: 48px;
+    border: none;
+    border-radius: 14px;
+    padding: 0 20px;
+    background: #672be0;
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  
+  .add-button:hover {
+    opacity: 0.9;
+  }
+  
+  /* 안내 메시지 */
+  .message-text {
+    min-height: 22px;
+    color: #e5484d;
+    font-size: 14px;
+    margin-bottom: 12px;
+  }
+  
+  /* 상태별 필터 탭 */
+  .filter-tabs {
+    display: flex;
+    gap: 8px;
+    padding: 6px;
+    margin-bottom: 18px;
+    background: #f3effc;
+    border-radius: 16px;
+  }
+  
+  .filter-button {
+    flex: 1;
+    height: 40px;
+    border: none;
+    border-radius: 12px;
+    background: transparent;
+    color: #777;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  
+  /* 현재 선택된 필터 탭 */
+  .filter-button.active {
+    background: #672be0;
+    color: #ffffff;
+    box-shadow: 0 8px 18px rgba(103, 43, 224, 0.22);
+  }
+  
+  .filter-button:hover {
+    color: #672be0;
+  }
+  
+  .filter-button.active:hover {
+    color: #ffffff;
+  }
+  
+  /* Todo 목록 */
+  .todo-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  
+  /* Todo 항목 */
+  .todo-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px;
+    border: 1px solid #eee;
+    border-radius: 16px;
+    background: #fafafa;
+  }
+  
+  .todo-text {
+    flex: 1;
+    font-size: 15px;
+    word-break: break-all;
+  }
+  
+  /* 완료된 Todo 텍스트 */
+  .todo-text.completed {
+    color: #999;
+    text-decoration: line-through;
+  }
+  
+  /* 버튼 묶음 */
+  .todo-actions {
+    display: flex;
+    gap: 6px;
+  }
+  
+  .todo-actions button {
+    border: none;
+    border-radius: 10px;
+    padding: 8px 10px;
+    font-size: 13px;
+    cursor: pointer;
+  }
+  
+  .edit-button {
+    background: #eee8ff;
+    color: #672be0;
+  }
+  
+  .complete-button {
+    background: #e9f8ef;
+    color: #1f8f4d;
+  }
+  
+  .delete-button {
+    background: #ffecec;
+    color: #d93025;
+  }
+  
+  /* Todo가 없을 때 표시되는 문구 */
+  .empty-message {
+    padding: 28px 12px;
+    text-align: center;
+    color: #999;
+    font-size: 14px;
+  }
+  
+  /* 모바일 화면 대응 */
+  @media (max-width: 640px) {
+    .todo-container {
+      padding: 32px 16px;
+    }
+  
+    .todo-card {
+      padding: 24px;
+    }
+  
+    .week-date-list {
+      gap: 6px;
+    }
+  
+    .week-date-button {
+      min-height: 74px;
+      padding: 8px 4px;
+    }
+  
+    .week-day-name {
+      font-size: 11px;
+    }
+  
+    .week-date-number {
+      font-size: 17px;
+    }
+  
+    .week-todo-count {
+      font-size: 11px;
+      padding: 3px 6px;
+    }
+  
+    .week-navigation {
+      gap: 8px;
+    }
+  
+    .week-button,
+    .today-button {
+      font-size: 12px;
+    }
+  
+    .today-button {
+      min-width: 64px;
+    }
+  
+    .week-range-text {
+      font-size: 12px;
+    }
+  
+    .selected-date-box h2 {
+      font-size: 19px;
+    }
+  
+    .todo-form {
+      flex-direction: column;
+    }
+  
+    .add-button {
+      width: 100%;
+    }
+  
+    .todo-item {
+      flex-direction: column;
+      align-items: stretch;
+    }
+  
+    .todo-actions {
+      justify-content: flex-end;
+    }
+  }
